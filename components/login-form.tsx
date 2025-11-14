@@ -33,13 +33,24 @@ export function LoginForm({
     setError(null);
 
     try {
-      const { error } = await supabase.auth.signInWithPassword({
+      const { error, data } = await supabase.auth.signInWithPassword({
         email,
         password,
       });
       if (error) throw error;
       // Update this route to redirect to an authenticated route. The user already has an active session.
-      router.push("/protected");
+
+      const role = data.user.user_metadata.role;
+      if (role === "Admin") {
+        router.push("/admin");
+        return;
+      } else if (role === "Creator") {
+        router.push("/creator");
+        return;
+      } else if (role === "Taker") {
+        router.push("/taker");
+        return;
+      }
     } catch (error: unknown) {
       setError(error instanceof Error ? error.message : "An error occurred");
     } finally {
@@ -103,6 +114,31 @@ export function LoginForm({
               </Link>
             </div>
           </form>
+        </CardContent>
+      </Card>
+
+      {/* Admin credentials */}
+      {/* Admin Credentials */}
+      <Card className="border border-blue-300/50 bg-blue-50 shadow-sm mt-4">
+        <CardHeader>
+          <CardTitle className="text-lg font-semibold text-blue-700 flex items-center gap-2">
+            Admin Demo Credentials
+          </CardTitle>
+          <CardDescription className="text-blue-600">
+            Use these details to access the Admin Dashboard.
+          </CardDescription>
+        </CardHeader>
+
+        <CardContent className="space-y-4">
+          <div className="p-3 border border-blue-200 rounded-lg bg-white">
+            <Label className="text-sm text-blue-700">Email</Label>
+            <p className="font-medium text-blue-900">admin@gmail.com</p>
+          </div>
+
+          <div className="p-3 border border-blue-200 rounded-lg bg-white">
+            <Label className="text-sm text-blue-700">Password</Label>
+            <p className="font-medium text-blue-900">admin123</p>
+          </div>
         </CardContent>
       </Card>
     </div>
