@@ -91,181 +91,181 @@ export default function AddTaskModal({
   };
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-[500px]">
-        <DialogHeader>
-          <DialogTitle>Add New Task</DialogTitle>
-        </DialogHeader>
+     <Dialog open={open} onOpenChange={onOpenChange}>
+        <DialogContent className="sm:max-w-[500px]">
+          <DialogHeader>
+            <DialogTitle>Add New Task</DialogTitle>
+          </DialogHeader>
 
-        <form onSubmit={handleSubmit} className="space-y-4 mt-2">
-          {/* Task Title */}
-          <div className="space-y-2">
-            <Label htmlFor="task">Task Title *</Label>
-            <Input
-              id="task"
-              name="task"
-              placeholder="Enter task name"
-              value={formData.task}
-              onChange={handleChange}
-              required
-            />
-          </div>
-
-          {/* Description */}
-          <div className="space-y-2">
-            <Label htmlFor="description">Description *</Label>
-            <Textarea
-              id="description"
-              name="description"
-              placeholder="Describe the task"
-              rows={3}
-              value={formData.description}
-              onChange={handleChange}
-              required
-            />
-          </div>
-
-          {/* Priority */}
-          <div className="space-y-2">
-            <Label>Priority</Label>
-            <Select
-              value={formData.priority_level}
-              onValueChange={(val) =>
-                setFormData((p) => ({ ...p, priority_level: val }))
-              }
-            >
-              <SelectTrigger>
-                <SelectValue placeholder="Select priority" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="Low">Low</SelectItem>
-                <SelectItem value="Medium">Medium</SelectItem>
-                <SelectItem value="High">High</SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
-
-          {/* Start Date + Due Date */}
-          <div className="grid grid-cols-2 gap-4">
+          <form onSubmit={handleSubmit} className="space-y-4 mt-2">
+            {/* Task Title */}
             <div className="space-y-2">
-              <Label>Start Date</Label>
+              <Label htmlFor="task">Task Title *</Label>
               <Input
-                type="date"
-                name="start_date"
-                value={formData.start_date}
+                id="task"
+                name="task"
+                placeholder="Enter task name"
+                value={formData.task}
                 onChange={handleChange}
+                required
               />
             </div>
 
+            {/* Description */}
             <div className="space-y-2">
-              <Label>Due Date</Label>
-              <Input
-                type="date"
-                name="due_date"
-                value={formData.due_date}
+              <Label htmlFor="description">Description *</Label>
+              <Textarea
+                id="description"
+                name="description"
+                placeholder="Describe the task"
+                rows={3}
+                value={formData.description}
                 onChange={handleChange}
+                required
               />
             </div>
-          </div>
 
-          {/* Creator + Taker */}
-          <div className="grid grid-cols-2 gap-4">
-            {/* Creator */}
+            {/* Priority */}
             <div className="space-y-2">
-              <Label>Assigner</Label>
+              <Label>Priority</Label>
               <Select
-                value={formData.creator_id}
-                onValueChange={(val) => {
-                  const selected = creators.find((c) => c.user_id === val);
-                  if (selected) {
-                    setFormData((p) => ({
-                      ...p,
-                      creator_id: selected.user_id,
-                      creator_name: `${selected.firstname} ${selected.lastname}`,
-                    }));
-                  }
-                }}
-                disabled={isLoading}
+                value={formData.priority_level}
+                onValueChange={(val) =>
+                  setFormData((p) => ({ ...p, priority_level: val }))
+                }
               >
                 <SelectTrigger>
-                  <SelectValue placeholder="Select Creator" />
+                  <SelectValue placeholder="Select priority" />
                 </SelectTrigger>
                 <SelectContent>
-                  {creators.map((c) => (
-                    <SelectItem key={c.user_id} value={c.user_id}>
-                      {`${c.firstname} ${c.lastname}`}
-                    </SelectItem>
-                  ))}
+                  <SelectItem value="Low">Low</SelectItem>
+                  <SelectItem value="Medium">Medium</SelectItem>
+                  <SelectItem value="High">High</SelectItem>
                 </SelectContent>
               </Select>
             </div>
 
-            {/* Taker */}
+            {/* Start Date + Due Date */}
+            <div className="grid grid-cols-2 gap-4">
+              <div className="space-y-2">
+                <Label>Start Date</Label>
+                <Input
+                  type="date"
+                  name="start_date"
+                  value={formData.start_date}
+                  onChange={handleChange}
+                />
+              </div>
+
+              <div className="space-y-2">
+                <Label>Due Date</Label>
+                <Input
+                  type="date"
+                  name="due_date"
+                  value={formData.due_date}
+                  onChange={handleChange}
+                />
+              </div>
+            </div>
+
+            {/* Creator + Taker */}
+            <div className="grid grid-cols-2 gap-4">
+              {/* Creator */}
+              <div className="space-y-2">
+                <Label>Assigner</Label>
+                <Select
+                  value={formData.creator_id}
+                  onValueChange={(val) => {
+                    const selected = creators.find((c) => c.user_id === val);
+                    if (selected) {
+                      setFormData((p) => ({
+                        ...p,
+                        creator_id: selected.user_id,
+                        creator_name: `${selected.firstname} ${selected.lastname}`,
+                      }));
+                    }
+                  }}
+                  disabled={isLoading}
+                >
+                  <SelectTrigger>
+                    <SelectValue placeholder="Select Creator" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {creators.map((c) => (
+                      <SelectItem key={c.user_id} value={c.user_id}>
+                        {`${c.firstname} ${c.lastname}`}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+
+              {/* Taker */}
+              <div className="space-y-2">
+                <Label>Taker (Task Taker)</Label>
+                <Select
+                  value={formData.taker_id}
+                  onValueChange={(val) => {
+                    const selected = takers.find((t) => t.user_id === val);
+                    if (selected) {
+                      setFormData((p) => ({
+                        ...p,
+                        taker_id: selected.user_id,
+                        taker_name: `${selected.firstname} ${selected.lastname}`,
+                      }));
+                    }
+                  }}
+                  disabled={isLoading}
+                >
+                  <SelectTrigger>
+                    <SelectValue placeholder="Select Taker" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {takers.map((t) => (
+                      <SelectItem key={t.user_id} value={t.user_id}>
+                        {`${t.firstname} ${t.lastname}`}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+            </div>
+
+            {/* Status */}
             <div className="space-y-2">
-              <Label>Taker (Task Taker)</Label>
+              <Label>Status</Label>
               <Select
-                value={formData.taker_id}
-                onValueChange={(val) => {
-                  const selected = takers.find((t) => t.user_id === val);
-                  if (selected) {
-                    setFormData((p) => ({
-                      ...p,
-                      taker_id: selected.user_id,
-                      taker_name: `${selected.firstname} ${selected.lastname}`,
-                    }));
-                  }
-                }}
-                disabled={isLoading}
+                value={formData.status}
+                onValueChange={(val) =>
+                  setFormData((p) => ({ ...p, status: val as Task["status"] }))
+                }
               >
                 <SelectTrigger>
-                  <SelectValue placeholder="Select Taker" />
+                  <SelectValue placeholder="Select status" />
                 </SelectTrigger>
                 <SelectContent>
-                  {takers.map((t) => (
-                    <SelectItem key={t.user_id} value={t.user_id}>
-                      {`${t.firstname} ${t.lastname}`}
-                    </SelectItem>
-                  ))}
+                  <SelectItem value="Pending">Pending</SelectItem>
+                  <SelectItem value="In Progress">In Progress</SelectItem>
+                  <SelectItem value="Completed">Completed</SelectItem>
                 </SelectContent>
               </Select>
             </div>
-          </div>
 
-          {/* Status */}
-          <div className="space-y-2">
-            <Label>Status</Label>
-            <Select
-              value={formData.status}
-              onValueChange={(val) =>
-                setFormData((p) => ({ ...p, status: val as Task["status"] }))
-              }
-            >
-              <SelectTrigger>
-                <SelectValue placeholder="Select status" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="Pending">Pending</SelectItem>
-                <SelectItem value="In Progress">In Progress</SelectItem>
-                <SelectItem value="Completed">Completed</SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
-
-          {/* Buttons */}
-          <div className="flex justify-end gap-2 pt-2">
-            <Button
-              type="button"
-              variant="outline"
-              onClick={() => onOpenChange(false)}
-            >
-              Cancel
-            </Button>
-            <Button type="submit" disabled={isLoading}>
-              {isLoading ? "Saving..." : "Save Task"}
-            </Button>
-          </div>
-        </form>
-      </DialogContent>
-    </Dialog>
+            {/* Buttons */}
+            <div className="flex justify-end gap-2 pt-2">
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => onOpenChange(false)}
+              >
+                Cancel
+              </Button>
+              <Button type="submit" disabled={isLoading}>
+                {isLoading ? "Saving..." : "Save Task"}
+              </Button>
+            </div>
+          </form>
+        </DialogContent>
+      </Dialog>
   );
 }

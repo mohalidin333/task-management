@@ -17,7 +17,7 @@ import { JSX } from "react";
 
 const supabase = createClient();
 
-export default function TTaskStatusCards({
+export default function TTaskCards({
   pendingTasks,
   inProgressTasks,
   completedTasks,
@@ -143,7 +143,7 @@ export default function TTaskStatusCards({
                   <Button
                     size="sm"
                     onClick={() => buttonFn(task.id)}
-                    className={`bg-${buttonColor}-400 text-white hover:bg-${buttonColor}-500`}
+                    className={`${buttonColor} text-black hover:bg-${buttonColor}`}
                   >
                     {buttonText}
                   </Button>
@@ -175,7 +175,7 @@ export default function TTaskStatusCards({
         emptyText="No pending tasks"
         buttonFn={(id: number) => handleUpdateStatus(id, "In Progress")}
         buttonText="Start"
-        buttonColor="orange"
+        buttonColor="bg-yellow-300"
       />
       <Column
         title="In Progress"
@@ -185,7 +185,7 @@ export default function TTaskStatusCards({
         emptyText="No tasks in progress"
         buttonFn={(id: number) => handleUpdateStatus(id, "Completed")}
         buttonText="Done"
-        buttonColor="green"
+        buttonColor="bg-orange-300"
       />
       <Column
         title="Completed"

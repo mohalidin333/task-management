@@ -198,7 +198,7 @@ export default function EditTaskModal({
               <Select
                 value={formData.creator_id}
                 onValueChange={(val) => {
-                  const selected = creators.find((c) => c.user_id === val);
+                  const selected = takers.find((t) => t.user_id === val);
                   if (selected) {
                     setFormData(
                       (p) =>
